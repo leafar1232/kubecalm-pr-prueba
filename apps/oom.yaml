@@ -1,0 +1,21 @@
+# Carga de prueba de KubeCalm: memoria corta a propósito (muere por OOM).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oom
+  namespace: pr-prueba
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: oom}
+  template:
+    metadata:
+      labels: {app: oom}
+    spec:
+      containers:
+      - name: app
+        image: python:3.12-alpine
+        command: ["python", "-c", "x = bytearray(40*1024*1024); import time; time.sleep(3600)"]
+        resources:
+          limits:
+            memory: 32Mi
