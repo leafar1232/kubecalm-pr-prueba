@@ -18,4 +18,4 @@ spec:
         command: ["python", "-c", "b=bytearray(30*1024*1024); import time; time.sleep(10**9)"]
         resources:
           limits:
-            memory: 32Mi
+            memory: 48Mi
